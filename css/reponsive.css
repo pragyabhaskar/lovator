@@ -1,0 +1,83 @@
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        gap: 18px;
+        border-bottom: 1px solid #f0dce5;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 70px 7%;
+    }
+
+    .hero-decoration {
+        width: 220px;
+        height: 220px;
+    }
+
+    .heart {
+        font-size: 75px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .section {
+        padding: 60px 6%;
+    }
+
+    .section h2 {
+        font-size: 27px;
+    }
+
+    .card-grid,
+    .info-grid,
+    .myth-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 65px 7%;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .hero-decoration {
+        width: 190px;
+        height: 190px;
+        min-width: 190px;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+
+}
