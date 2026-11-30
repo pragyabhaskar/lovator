@@ -1,1 +1,373 @@
 
+/* LOVATOR - MAIN STYLES */
+
+:root {
+    --pink: #df719a;
+    --dark-pink: #b94d78;
+    --light-pink: #fff0f5;
+    --background: #fffafb;
+    --text: #40343b;
+    --muted: #776a72;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    background: rgba(255, 255, 255, 0.96);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #f3e4eb;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--dark-pink);
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: var(--dark-pink);
+}
+
+.hero {
+    min-height: 570px;
+    padding: 100px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #fff0f5, #fffafb);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--dark-pink);
+    background: #fce4ed;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.15;
+    margin: 22px 0;
+}
+
+h1 span {
+    color: var(--dark-pink);
+}
+
+.hero-content > p {
+    color: var(--muted);
+    max-width: 540px;
+    margin-bottom: 25px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: var(--dark-pink);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: #91375e;
+    transform: translateY(-2px);
+}
+
+.small-note {
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+.hero-decoration {
+    width: 280px;
+    min-width: 220px;
+    height: 280px;
+    border-radius: 50%;
+    background: #f9d9e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+    color: var(--dark-pink);
+}
+
+.heart {
+    font-size: 100px;
+    line-height: 1.2;
+}
+
+.section {
+    padding: 85px 9%;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.soft-section {
+    background: var(--light-pink);
+    max-width: none;
+}
+
+.section h2 {
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading p,
+.section-intro {
+    color: var(--muted);
+    max-width: 700px;
+    margin-bottom: 35px;
+}
+
+.section-heading p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.card-grid,
+.info-grid,
+.myth-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.topic-card,
+.info-card,
+.myth-card {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid #f1e5eb;
+    transition: 0.25s;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #d9a8bc30;
+}
+
+.topic-card h3,
+.info-card h3,
+.myth-card h3 {
+    margin: 10px 0;
+}
+
+.topic-card p,
+.info-card p,
+.myth-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.topic-card > span {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--dark-pink);
+    font-weight: bold;
+}
+
+.card-icon {
+    font-size: 28px;
+    color: var(--pink);
+}
+
+.warning-card {
+    border-left: 4px solid #e69b8c;
+}
+
+.disclaimer {
+    margin-top: 30px;
+    color: var(--muted);
+    font-size: 13px;
+    background: #fff0f5;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.reflection-box {
+    margin-top: 30px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 4px solid var(--pink);
+}
+
+.reflection-box p {
+    color: var(--muted);
+}
+
+.myth-card {
+    border-top: 4px solid var(--pink);
+}
+
+.myth-label {
+    color: #c65e63;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.reality-label {
+    display: inline-block;
+    color: #438a6a;
+    font-weight: bold;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+.faq-container {
+    max-width: 850px;
+}
+
+.faq-item {
+    background: white;
+    border: 1px solid #f0dce5;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    background: white;
+    border: none;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+    gap: 15px;
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.faq-question span {
+    color: var(--dark-pink);
+    font-size: 20px;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 20px 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+.about-section {
+    max-width: 900px;
+    text-align: center;
+}
+
+.about-section p {
+    margin: 20px 0;
+    color: var(--muted);
+}
+
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    background: #382c34;
+    color: white;
+}
+
+footer h2 {
+    color: #f4a5c3;
+}
+
+footer p {
+    color: #e0cbd5;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: #f4a5c3;
+}
+
+.copyright {
+    border-top: 1px solid #63505d;
+    padding-top: 20px;
+}
+
