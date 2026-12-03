@@ -10,31 +10,22 @@ const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
 if (menuToggle && navLinks) {
-
     menuToggle.addEventListener("click", function () {
-
         navLinks.classList.toggle("active");
 
         const isOpen = navLinks.classList.contains("active");
 
         menuToggle.setAttribute("aria-expanded", isOpen);
         menuToggle.textContent = isOpen ? "✕" : "☰";
-
     });
 
     document.querySelectorAll(".nav-links a").forEach(function (link) {
-
         link.addEventListener("click", function () {
-
             navLinks.classList.remove("active");
-
             menuToggle.setAttribute("aria-expanded", "false");
             menuToggle.textContent = "☰";
-
         });
-
     });
-
 }
 
 
@@ -43,38 +34,31 @@ if (menuToggle && navLinks) {
 const faqQuestions = document.querySelectorAll(".faq-question");
 
 faqQuestions.forEach(function (question) {
-
     question.addEventListener("click", function () {
-
         const faqItem = question.parentElement;
         const isActive = faqItem.classList.contains("active");
 
-        // Close other FAQ items
         document.querySelectorAll(".faq-item").forEach(function (item) {
-
             item.classList.remove("active");
 
             const button = item.querySelector(".faq-question");
 
             if (button) {
                 button.setAttribute("aria-expanded", "false");
-                button.querySelector("span").textContent = "+";
-            }
 
+                const symbol = button.querySelector("span");
+                if (symbol) symbol.textContent = "+";
+            }
         });
 
-        // Toggle selected FAQ
         if (!isActive) {
-
             faqItem.classList.add("active");
-
             question.setAttribute("aria-expanded", "true");
-            question.querySelector("span").textContent = "−";
 
+            const symbol = question.querySelector("span");
+            if (symbol) symbol.textContent = "−";
         }
-
     });
-
 });
 
 
@@ -83,15 +67,16 @@ faqQuestions.forEach(function (question) {
 console.log("Welcome to Lovator! ♡");
 
 
-
 // ========================================
 // PHASE 2 - INTERACTIVE SCENARIOS
 // ========================================
 
 const scenarios = [
+
     {
         title: "The Constant Messages",
         description: "Someone expects you to reply immediately to every message. When you're busy studying, they get upset and say you don't care about them.",
+        question: "What would be the healthiest response?",
         options: [
             {
                 text: "Stop studying and reply every time.",
@@ -114,6 +99,7 @@ const scenarios = [
     {
         title: "The Uncomfortable Joke",
         description: "A friend makes jokes about something personal you shared. You feel uncomfortable, but they say you're being too sensitive.",
+        question: "What would be the healthiest response?",
         options: [
             {
                 text: "Laugh along so nobody gets upset.",
@@ -136,6 +122,7 @@ const scenarios = [
     {
         title: "The Personal Boundary",
         description: "Someone asks to read your private conversations. You say no, but they insist that people who trust each other should have no secrets.",
+        question: "What would be the healthiest response?",
         options: [
             {
                 text: "Hand over your phone to prove your trust.",
@@ -154,10 +141,11 @@ const scenarios = [
             }
         ]
     }
+
 ];
 
 
-// ELEMENTS
+// SCENARIO ELEMENTS
 
 let currentScenario = 0;
 let answered = false;
@@ -165,6 +153,7 @@ let answered = false;
 const scenarioNumber = document.getElementById("scenario-number");
 const scenarioTitle = document.getElementById("scenario-title");
 const scenarioDescription = document.getElementById("scenario-description");
+const scenarioQuestion = document.getElementById("scenario-question");
 const scenarioOptions = document.getElementById("scenario-options");
 const scenarioFeedback = document.getElementById("scenario-feedback");
 const nextScenarioButton = document.getElementById("next-scenario");
@@ -175,54 +164,72 @@ const progressBar = document.getElementById("scenario-progress-bar");
 
 function loadScenario() {
 
-    if (!scenarioOptions || !scenarioTitle) return;
+    if (
+        !scenarioNumber ||
+        !scenarioTitle ||
+        !scenarioDescription ||
+        !scenarioOptions ||
+        !scenarioFeedback ||
+        !nextScenarioButton
+    ) {
+        return;
+    }
 
     const scenario = scenarios[currentScenario];
 
     answered = false;
 
-    // Update scenario information
     scenarioNumber.textContent =
         `SCENARIO ${currentScenario + 1} OF ${scenarios.length}`;
 
     scenarioTitle.textContent = scenario.title;
-
     scenarioDescription.textContent = scenario.description;
 
-    // Update progress bar
+    if (scenarioQuestion) {
+        scenarioQuestion.textContent = scenario.question;
+    }
+
+    // Progress bar
     if (progressBar) {
         progressBar.style.width =
             `${((currentScenario + 1) / scenarios.length) * 100}%`;
     }
 
-    // Clear previous options
-    scenarioOptions.innerHTML = "";
+    // Clear old options
+    scenarioOptions.replaceChildren();
 
-    // Hide previous feedback
+    // Reset feedback
+    scenarioFeedback.replaceChildren();
     scenarioFeedback.hidden = true;
-    scenarioFeedback.innerHTML = "";
     scenarioFeedback.className = "scenario-feedback";
 
     // Hide next button
     nextScenarioButton.hidden = true;
 
-    // Create option buttons
-    scenario.options.forEach((option, index) => {
+    // Create separate answer buttons
+    scenario.options.forEach(function (option, index) {
 
         const button = document.createElement("button");
 
         button.type = "button";
         button.className = "scenario-option";
 
-        button.textContent =
-            `${String.fromCharCode(65 + index)}. ${option.text}`;
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = String.fromCharCode(65 + index);
+
+        const text = document.createElement("span");
+        text.className = "option-text";
+        text.textContent = option.text;
+
+        button.appendChild(letter);
+        button.appendChild(text);
 
         button.addEventListener("click", function () {
             checkAnswer(index, button);
         });
 
         scenarioOptions.appendChild(button);
-
     });
 
 }
@@ -237,18 +244,17 @@ function checkAnswer(selectedIndex, selectedButton) {
     answered = true;
 
     const scenario = scenarios[currentScenario];
-
     const selectedOption = scenario.options[selectedIndex];
 
-    // Disable all options
     const allOptions =
         scenarioOptions.querySelectorAll(".scenario-option");
 
-    allOptions.forEach(button => {
+    // Disable all options
+    allOptions.forEach(function (button) {
         button.disabled = true;
     });
 
-    // Highlight selected option
+    // Highlight selected answer
     selectedButton.classList.add("selected");
 
     if (selectedOption.correct) {
@@ -257,21 +263,18 @@ function checkAnswer(selectedIndex, selectedButton) {
         selectedButton.classList.add("reflect");
     }
 
-    // Feedback
+    // Feedback heading
     const heading = document.createElement("strong");
 
     heading.textContent = selectedOption.correct
         ? "Good thinking! ♡"
         : "Let's think about this!";
 
+    // Feedback paragraph
     const feedbackText = document.createElement("p");
-
     feedbackText.textContent = selectedOption.feedback;
 
-    scenarioFeedback.innerHTML = "";
-
-    scenarioFeedback.appendChild(heading);
-    scenarioFeedback.appendChild(feedbackText);
+    scenarioFeedback.replaceChildren(heading, feedbackText);
 
     scenarioFeedback.className = selectedOption.correct
         ? "scenario-feedback correct"
@@ -310,167 +313,4 @@ if (nextScenarioButton) {
 
 // INITIALIZE
 
-if (
-    scenarioOptions &&
-    nextScenarioButton &&
-    scenarioTitle &&
-    scenarioDescription &&
-    scenarioNumber &&
-    scenarioFeedback
-) {
-    loadScenario();
-}
-
-
-
-// SCENARIO ELEMENTS
-
-let currentScenario = 0;
-let answered = false;
-
-const scenarioNumber = document.getElementById("scenario-number");
-
-const scenarioTitle = document.getElementById("scenario-title");
-
-const scenarioDescription =
-    document.getElementById("scenario-description");
-
-const scenarioOptions =
-    document.getElementById("scenario-options");
-
-const scenarioFeedback =
-    document.getElementById("scenario-feedback");
-
-const nextScenarioButton =
-    document.getElementById("next-scenario");
-
-const progressBar =
-    document.getElementById("scenario-progress-bar");
-
-
-// LOAD SCENARIO
-
-scenario.options.forEach((option, index) => {
-    const button = document.createElement("button");
-
-    button.className = "scenario-option";
-    button.textContent = `${String.fromCharCode(65 + index)}. ${option.text}`;
-    button.type = "button";
-
-    button.addEventListener("click", () => {
-        checkAnswer(index);
-    });
-
-    optionsContainer.appendChild(button);
-});
-
-
-// CHECK ANSWER
-
-function checkAnswer(selectedOption, selectedButton) {
-
-    if (answered) return;
-
-    answered = true;
-
-    const allOptions =
-        scenarioOptions.querySelectorAll(".scenario-option");
-
-    // Disable all options
-    allOptions.forEach(function (button) {
-
-        button.disabled = true;
-
-    });
-
-    // Highlight selected option
-    selectedButton.classList.add("selected");
-
-    if (selectedOption.correct) {
-
-        selectedButton.classList.add("correct");
-
-    } else {
-
-        selectedButton.classList.add("reflect");
-
-    }
-
-
-    // Feedback heading
-    const heading = document.createElement("strong");
-
-    heading.textContent = selectedOption.correct
-        ? "Good thinking! ♡"
-        : "Let's think about this!";
-
-
-    // Feedback content
-    const feedbackText = document.createElement("p");
-
-    feedbackText.textContent = selectedOption.feedback;
-
-
-    // Display feedback
-    scenarioFeedback.innerHTML = "";
-
-    scenarioFeedback.appendChild(heading);
-
-    scenarioFeedback.appendChild(feedbackText);
-
-
-    scenarioFeedback.className = selectedOption.correct
-        ? "scenario-feedback correct"
-        : "scenario-feedback reflect";
-
-    scenarioFeedback.hidden = false;
-
-
-    // Next button
-    nextScenarioButton.hidden = false;
-
-    if (currentScenario === scenarios.length - 1) {
-
-        nextScenarioButton.textContent = "Start again ↻";
-
-    } else {
-
-        nextScenarioButton.textContent = "Next scenario →";
-
-    }
-
-}
-
-
-// NEXT SCENARIO / RESTART
-
-if (nextScenarioButton) {
-
-    nextScenarioButton.addEventListener("click", function () {
-
-        currentScenario++;
-
-        if (currentScenario >= scenarios.length) {
-
-            currentScenario = 0;
-
-        }
-
-        loadScenario();
-
-    });
-
-}
-
-
-// INITIALIZE
-
-if (
-    scenarioOptions &&
-    nextScenarioButton &&
-    scenarioTitle
-) {
-
-    loadScenario();
-
-}
+loadScenario();
