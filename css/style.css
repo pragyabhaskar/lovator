@@ -174,9 +174,12 @@ h1 span {
     color: var(--dark-pink);
 }
 
-.heart {
-    font-size: 100px;
-    line-height: 1.2;
+.hero-illustration {
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 12px;
 }
 
 
