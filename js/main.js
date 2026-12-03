@@ -1,27 +1,27 @@
 
-// ========================================
-// LOVATOR - MAIN JAVASCRIPT
-// ========================================
+/* =========================================
+   LOVATOR - MAIN JAVASCRIPT
+========================================= */
 
 
-// MOBILE NAVIGATION
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
 
-if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", function () {
-        navLinks.classList.toggle("active");
+if (menuToggle && navMenu) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("active");
 
-        const isOpen = navLinks.classList.contains("active");
-
-        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
         menuToggle.textContent = isOpen ? "✕" : "☰";
     });
 
-    document.querySelectorAll(".nav-links a").forEach(function (link) {
-        link.addEventListener("click", function () {
-            navLinks.classList.remove("active");
+    navMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navMenu.classList.remove("active");
             menuToggle.setAttribute("aria-expanded", "false");
             menuToggle.textContent = "☰";
         });
@@ -29,186 +29,384 @@ if (menuToggle && navLinks) {
 }
 
 
-// FAQ ACCORDION
+/* =========================================
+   FAQ ACCORDION
+========================================= */
 
 const faqQuestions = document.querySelectorAll(".faq-question");
 
-faqQuestions.forEach(function (question) {
-    question.addEventListener("click", function () {
-        const faqItem = question.parentElement;
-        const isActive = faqItem.classList.contains("active");
+faqQuestions.forEach(question => {
+    question.addEventListener("click", () => {
+        const answer = question.nextElementSibling;
+        const icon = question.querySelector("span");
 
-        document.querySelectorAll(".faq-item").forEach(function (item) {
-            item.classList.remove("active");
+        if (!answer) return;
 
-            const button = item.querySelector(".faq-question");
+        const isOpen = question.getAttribute("aria-expanded") === "true";
 
-            if (button) {
-                button.setAttribute("aria-expanded", "false");
+        question.setAttribute("aria-expanded", String(!isOpen));
+        answer.hidden = isOpen;
 
-                const symbol = button.querySelector("span");
-                if (symbol) symbol.textContent = "+";
-            }
-        });
-
-        if (!isActive) {
-            faqItem.classList.add("active");
-            question.setAttribute("aria-expanded", "true");
-
-            const symbol = question.querySelector("span");
-            if (symbol) symbol.textContent = "−";
+        if (icon) {
+            icon.textContent = isOpen ? "+" : "−";
         }
     });
 });
 
 
-// CONSOLE MESSAGE
+/* =========================================
+   RANDOM SCENARIO QUESTION BANK
+========================================= */
 
-console.log("Welcome to Lovator! ♡");
-
-
-// ========================================
-// PHASE 2 - INTERACTIVE SCENARIOS
-// ========================================
-
-const scenarios = [
+const scenarioBank = [
 
     {
         title: "The Constant Messages",
-        description: "Someone expects you to reply immediately to every message. When you're busy studying, they get upset and say you don't care about them.",
-        question: "What would be the healthiest response?",
+        description: "A friend expects you to reply to every message immediately. When you are busy studying and reply later, they say you clearly do not care about them.",
         options: [
-            {
-                text: "Stop studying and reply every time.",
-                correct: false,
-                feedback: "You are allowed to have your own time and responsibilities. A healthy connection respects that you cannot always reply immediately."
-            },
-            {
-                text: "Explain that you may be busy and will reply when you can.",
-                correct: true,
-                feedback: "Exactly! Communication matters, but so does personal time. People can care about each other without being available every second."
-            },
-            {
-                text: "Ignore them forever without explaining anything.",
-                correct: false,
-                feedback: "Taking space is okay, but when it feels safe and appropriate, communicating your boundaries can prevent misunderstandings."
-            }
-        ]
+            "Stop studying and reply every time.",
+            "Explain that you cannot always reply immediately and that your time matters too.",
+            "Give them your passwords so they can trust you."
+        ],
+        correct: 1,
+        feedback: "You are allowed to have your own schedule. A healthy friendship or relationship makes room for school, rest and personal time."
     },
 
     {
         title: "The Uncomfortable Joke",
-        description: "A friend makes jokes about something personal you shared. You feel uncomfortable, but they say you're being too sensitive.",
-        question: "What would be the healthiest response?",
+        description: "Someone repeatedly makes jokes about something personal. You tell them it makes you uncomfortable, but they say you are too sensitive.",
         options: [
-            {
-                text: "Laugh along so nobody gets upset.",
-                correct: false,
-                feedback: "You don't have to pretend something is funny when it hurts or embarrasses you."
-            },
-            {
-                text: "Tell them calmly that the joke made you uncomfortable.",
-                correct: true,
-                feedback: "Good choice! You can express how something affected you. A respectful friend should be willing to listen."
-            },
-            {
-                text: "Make an even more hurtful joke about them.",
-                correct: false,
-                feedback: "Retaliation can make the situation worse. Expressing your feelings and setting a boundary is a healthier approach."
-            }
-        ]
+            "Pretend it is funny so there is no argument.",
+            "Explain again that the joke is hurtful and ask them to stop.",
+            "Start making equally hurtful jokes about them."
+        ],
+        correct: 1,
+        feedback: "Your discomfort deserves to be taken seriously. A respectful person should be willing to listen when you express a boundary."
     },
 
     {
         title: "The Personal Boundary",
-        description: "Someone asks to read your private conversations. You say no, but they insist that people who trust each other should have no secrets.",
-        question: "What would be the healthiest response?",
+        description: "Someone asks to read your private messages. You do not feel comfortable sharing them, but they say that privacy means you are hiding something.",
         options: [
-            {
-                text: "Hand over your phone to prove your trust.",
-                correct: false,
-                feedback: "Trust does not mean giving up all privacy. You are allowed to keep personal conversations private."
-            },
-            {
-                text: "Explain that privacy is important to you.",
-                correct: true,
-                feedback: "Exactly! Privacy and trust can exist together. A healthy relationship does not require access to everything."
-            },
-            {
-                text: "Let them decide what privacy you're allowed to have.",
-                correct: false,
-                feedback: "Your personal boundaries matter. Another person should not get to decide that you have no right to privacy."
-            }
-        ]
+            "Share everything to prove your honesty.",
+            "Say that privacy is normal and you are not comfortable sharing private messages.",
+            "Stop talking to everyone else."
+        ],
+        correct: 1,
+        feedback: "Privacy is not the same as dishonesty. Trust should not require giving up all your personal space."
+    },
+
+    {
+        title: "The Cancelled Plan",
+        description: "A friend cancels plans at the last minute for the third time. You feel disappointed.",
+        options: [
+            "Never express your disappointment.",
+            "Calmly explain how the repeated cancellations affect you.",
+            "Cancel all their plans in return."
+        ],
+        correct: 1,
+        feedback: "Honest communication helps. You can express disappointment without attacking the other person."
+    },
+
+    {
+        title: "The New Friendship",
+        description: "Someone you know becomes upset whenever you spend time with other friends.",
+        options: [
+            "Stop meeting your other friends.",
+            "Explain that having multiple friendships is normal and does not mean you value them less.",
+            "Ask permission before talking to anyone else."
+        ],
+        correct: 1,
+        feedback: "Healthy relationships allow people to maintain friendships and connections outside of one relationship."
+    },
+
+    {
+        title: "The Apology",
+        description: "Someone apologises after repeatedly ignoring a boundary, but the same behaviour continues.",
+        options: [
+            "Assume an apology means everything is fixed.",
+            "Pay attention to whether their actions change over time.",
+            "Ignore your feelings because they said sorry."
+        ],
+        correct: 1,
+        feedback: "An apology can be a good first step, but genuine accountability also involves changed behaviour."
+    },
+
+    {
+        title: "The Group Chat",
+        description: "A group chat starts making fun of someone who is not present. You feel uncomfortable with the conversation.",
+        options: [
+            "Join in so the group accepts you.",
+            "Avoid participating and, if appropriate, say that the jokes are unfair.",
+            "Forward the messages to more people."
+        ],
+        correct: 1,
+        feedback: "You do not have to participate in behaviour that goes against your values. You can choose not to contribute."
+    },
+
+    {
+        title: "The Study Time",
+        description: "Someone gets annoyed because you want to focus on an upcoming exam instead of chatting.",
+        options: [
+            "Give up your study time every time they ask.",
+            "Explain that your studies matter and suggest another time to talk.",
+            "Stop studying altogether."
+        ],
+        correct: 1,
+        feedback: "Your goals and responsibilities matter. People who respect you should understand that you have priorities beyond chatting."
+    },
+
+    {
+        title: "The Password Request",
+        description: "Someone says that if you really trust them, you should share your account password.",
+        options: [
+            "Share it to prove your trust.",
+            "Explain that account privacy is important, even when you trust someone.",
+            "Ask for their password in exchange."
+        ],
+        correct: 1,
+        feedback: "Trust does not require sharing passwords. Keeping accounts private is a sensible digital boundary."
+    },
+
+    {
+        title: "The Different Opinion",
+        description: "You disagree with a friend about something important. They say you should agree if you really value the friendship.",
+        options: [
+            "Change your opinion to avoid disagreement.",
+            "Respectfully explain your perspective while allowing them to have theirs.",
+            "Insult them for disagreeing."
+        ],
+        correct: 1,
+        feedback: "People can care about each other and still disagree. Respect does not mean having identical opinions."
+    },
+
+    {
+        title: "The Repeated Teasing",
+        description: "Someone keeps teasing you about your interests even after you ask them to stop.",
+        options: [
+            "Give up the interests you enjoy.",
+            "Make your boundary clear and consider taking space if it continues.",
+            "Assume all teasing is harmless."
+        ],
+        correct: 1,
+        feedback: "Your interests deserve respect. Repeatedly ignoring a clearly expressed boundary is worth paying attention to."
+    },
+
+    {
+        title: "The Unanswered Question",
+        description: "You ask someone whether something is wrong. They say everything is fine, but seem distant.",
+        options: [
+            "Keep guessing until you discover the reason.",
+            "Let them know you are available to talk, then give them some space.",
+            "Assume you are definitely responsible."
+        ],
+        correct: 1,
+        feedback: "You can invite honest communication, but you cannot force someone to talk. Avoid assuming responsibility without knowing the facts."
+    },
+
+    {
+        title: "The Unwanted Photo",
+        description: "Someone asks you to send a photo that you do not feel comfortable sharing.",
+        options: [
+            "Send it because they asked repeatedly.",
+            "Say no. You do not need to justify a boundary about your privacy.",
+            "Send it so they will not be upset."
+        ],
+        correct: 1,
+        feedback: "You never have to share a photo you are uncomfortable sharing. Pressure is not consent. If someone keeps pressuring or threatening you, seek help from a trusted adult."
+    },
+
+    {
+        title: "The Public Argument",
+        description: "A disagreement happens in front of other people. The other person starts making personal comments about you.",
+        options: [
+            "Respond with personal insults.",
+            "Try to keep the conversation respectful and step away if it becomes hurtful.",
+            "Accept the comments without saying anything ever again."
+        ],
+        correct: 1,
+        feedback: "Disagreements do not justify humiliation. You can pause a conversation and return to it when both people are calmer."
+    },
+
+    {
+        title: "The Different Interests",
+        description: "Your friend enjoys a hobby you do not enjoy. They say you should stop your own hobbies and join theirs instead.",
+        options: [
+            "Give up your interests.",
+            "Explain that both of you can enjoy different things.",
+            "Tell them their hobby is stupid."
+        ],
+        correct: 1,
+        feedback: "Individual interests are healthy. You do not have to share every hobby to have a meaningful connection."
+    },
+
+    {
+        title: "The Constant Checking",
+        description: "Someone keeps asking where you are and who you are with. They become angry when you do not answer immediately.",
+        options: [
+            "Allow constant checking because it means they care.",
+            "Explain what communication feels comfortable and recognise that monitoring is not healthy.",
+            "Stop going out completely."
+        ],
+        correct: 1,
+        feedback: "Care and control are not the same thing. You deserve privacy and freedom to go about your day."
+    },
+
+    {
+        title: "The One-Sided Effort",
+        description: "You are usually the one making plans, starting conversations and apologising after disagreements.",
+        options: [
+            "Keep doing everything because that is your responsibility.",
+            "Think about whether the effort feels mutual and communicate how you feel.",
+            "Assume the other person can never change."
+        ],
+        correct: 1,
+        feedback: "Relationships need effort from both sides. It is reasonable to talk about how the connection feels to you."
+    },
+
+    {
+        title: "The Rumour",
+        description: "You hear a rumour about someone you care about. You are not sure whether it is true.",
+        options: [
+            "Immediately spread it to others.",
+            "Avoid spreading unverified information and communicate respectfully if clarification is needed.",
+            "Assume the worst without asking."
+        ],
+        correct: 1,
+        feedback: "Rumours can cause unnecessary harm. It is better not to treat unverified information as fact."
+    },
+
+    {
+        title: "The Uncomfortable Request",
+        description: "Someone asks you to do something you do not want to do. They keep saying, 'If you cared, you would do it.'",
+        options: [
+            "Agree because you do not want to disappoint them.",
+            "Say no and recognise that care should not be used to pressure you.",
+            "Ignore your own comfort."
+        ],
+        correct: 1,
+        feedback: "Your choices should be respected. Emotional pressure does not make an uncomfortable request okay."
+    },
+
+    {
+        title: "The Need for Space",
+        description: "You have had a tiring day and want some time alone. A friend takes it personally.",
+        options: [
+            "Never ask for space again.",
+            "Explain that needing time alone does not mean you do not value the friendship.",
+            "Stop responding without any explanation."
+        ],
+        correct: 1,
+        feedback: "Needing rest or personal space is normal. Healthy connections make room for individual needs."
     }
 
 ];
 
 
-// SCENARIO ELEMENTS
+/* =========================================
+   SCENARIO ELEMENTS
+========================================= */
 
-let currentScenario = 0;
-let answered = false;
+const scenarioBox = document.getElementById("scenario-box");
+const scenarioComplete = document.getElementById("scenario-complete");
 
 const scenarioNumber = document.getElementById("scenario-number");
+const scenarioTotal = document.getElementById("scenario-total");
 const scenarioTitle = document.getElementById("scenario-title");
 const scenarioDescription = document.getElementById("scenario-description");
-const scenarioQuestion = document.getElementById("scenario-question");
 const scenarioOptions = document.getElementById("scenario-options");
 const scenarioFeedback = document.getElementById("scenario-feedback");
 const nextScenarioButton = document.getElementById("next-scenario");
+const restartButton = document.getElementById("restart-scenarios");
 const progressBar = document.getElementById("scenario-progress-bar");
 
 
-// LOAD SCENARIO
+/* =========================================
+   RANDOM SHUFFLE
+========================================= */
+
+function shuffleScenarios(array) {
+    const shuffled = [...array];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    return shuffled;
+}
+
+
+/* =========================================
+   SCENARIO STATE
+========================================= */
+
+let scenarios = [];
+let currentScenarioIndex = 0;
+let answered = false;
+
+
+/* =========================================
+   START / RESTART
+========================================= */
+
+function startScenarios() {
+    scenarios = shuffleScenarios(scenarioBank);
+
+    currentScenarioIndex = 0;
+
+    if (scenarioBox) {
+        scenarioBox.hidden = false;
+    }
+
+    if (scenarioComplete) {
+        scenarioComplete.hidden = true;
+    }
+
+    loadScenario();
+}
+
+
+/* =========================================
+   LOAD SCENARIO
+========================================= */
 
 function loadScenario() {
-
-    if (
-        !scenarioNumber ||
-        !scenarioTitle ||
-        !scenarioDescription ||
-        !scenarioOptions ||
-        !scenarioFeedback ||
-        !nextScenarioButton
-    ) {
+    if (!scenarioTitle || !scenarioDescription || !scenarioOptions) {
         return;
     }
 
-    const scenario = scenarios[currentScenario];
+    const scenario = scenarios[currentScenarioIndex];
+
+    if (!scenario) {
+        showScenarioComplete();
+        return;
+    }
 
     answered = false;
 
     scenarioNumber.textContent =
-        `SCENARIO ${currentScenario + 1} OF ${scenarios.length}`;
+        `Scenario ${currentScenarioIndex + 1}`;
+
+    scenarioTotal.textContent =
+        `of ${scenarios.length}`;
 
     scenarioTitle.textContent = scenario.title;
     scenarioDescription.textContent = scenario.description;
 
-    if (scenarioQuestion) {
-        scenarioQuestion.textContent = scenario.question;
-    }
+    scenarioOptions.innerHTML = "";
 
-    // Progress bar
-    if (progressBar) {
-        progressBar.style.width =
-            `${((currentScenario + 1) / scenarios.length) * 100}%`;
-    }
-
-    // Clear old options
-    scenarioOptions.replaceChildren();
-
-    // Reset feedback
-    scenarioFeedback.replaceChildren();
     scenarioFeedback.hidden = true;
-    scenarioFeedback.className = "scenario-feedback";
+    scenarioFeedback.textContent = "";
 
-    // Hide next button
     nextScenarioButton.hidden = true;
 
-    // Create separate answer buttons
-    scenario.options.forEach(function (option, index) {
+    const progress = (currentScenarioIndex / scenarios.length) * 100;
 
+    progressBar.style.width = `${progress}%`;
+
+    scenario.options.forEach((option, index) => {
         const button = document.createElement("button");
 
         button.type = "button";
@@ -218,99 +416,125 @@ function loadScenario() {
         letter.className = "option-letter";
         letter.textContent = String.fromCharCode(65 + index);
 
-        const text = document.createElement("span");
-        text.className = "option-text";
-        text.textContent = option.text;
+        const optionText = document.createElement("span");
+        optionText.className = "option-text";
+        optionText.textContent = option;
 
         button.appendChild(letter);
-        button.appendChild(text);
+        button.appendChild(optionText);
 
-        button.addEventListener("click", function () {
+        button.addEventListener("click", () => {
             checkAnswer(index, button);
         });
 
         scenarioOptions.appendChild(button);
     });
-
 }
 
 
-// CHECK ANSWER
+/* =========================================
+   CHECK ANSWER
+========================================= */
 
 function checkAnswer(selectedIndex, selectedButton) {
-
     if (answered) return;
 
     answered = true;
 
-    const scenario = scenarios[currentScenario];
-    const selectedOption = scenario.options[selectedIndex];
+    const scenario = scenarios[currentScenarioIndex];
+    const allButtons = scenarioOptions.querySelectorAll(".scenario-option");
 
-    const allOptions =
-        scenarioOptions.querySelectorAll(".scenario-option");
-
-    // Disable all options
-    allOptions.forEach(function (button) {
+    allButtons.forEach(button => {
         button.disabled = true;
     });
 
-    // Highlight selected answer
     selectedButton.classList.add("selected");
 
-    if (selectedOption.correct) {
+    if (selectedIndex === scenario.correct) {
         selectedButton.classList.add("correct");
     } else {
-        selectedButton.classList.add("reflect");
+        selectedButton.classList.add("incorrect");
+
+        const correctButton = allButtons[scenario.correct];
+
+        if (correctButton) {
+            correctButton.classList.add("correct");
+        }
     }
 
-    // Feedback heading
-    const heading = document.createElement("strong");
-
-    heading.textContent = selectedOption.correct
-        ? "Good thinking! ♡"
-        : "Let's think about this!";
-
-    // Feedback paragraph
-    const feedbackText = document.createElement("p");
-    feedbackText.textContent = selectedOption.feedback;
-
-    scenarioFeedback.replaceChildren(heading, feedbackText);
-
-    scenarioFeedback.className = selectedOption.correct
-        ? "scenario-feedback correct"
-        : "scenario-feedback reflect";
-
+    scenarioFeedback.textContent = scenario.feedback;
     scenarioFeedback.hidden = false;
 
-    // Next button
     nextScenarioButton.hidden = false;
 
-    nextScenarioButton.textContent =
-        currentScenario === scenarios.length - 1
-            ? "Start again ↻"
-            : "Next scenario →";
+    if (currentScenarioIndex === scenarios.length - 1) {
+        nextScenarioButton.textContent = "Finish Scenarios →";
+    } else {
+        nextScenarioButton.textContent = "Next Scenario →";
+    }
 }
 
 
-// NEXT SCENARIO / RESTART
+/* =========================================
+   NEXT SCENARIO
+========================================= */
 
 if (nextScenarioButton) {
+    nextScenarioButton.addEventListener("click", () => {
+        if (!answered) return;
 
-    nextScenarioButton.addEventListener("click", function () {
+        currentScenarioIndex++;
 
-        currentScenario++;
-
-        if (currentScenario >= scenarios.length) {
-            currentScenario = 0;
+        if (currentScenarioIndex >= scenarios.length) {
+            showScenarioComplete();
+        } else {
+            loadScenario();
         }
-
-        loadScenario();
-
     });
-
 }
 
 
-// INITIALIZE
+/* =========================================
+   COMPLETION SCREEN
+========================================= */
 
-loadScenario();
+function showScenarioComplete() {
+    if (scenarioBox) {
+        scenarioBox.hidden = true;
+    }
+
+    if (scenarioComplete) {
+        scenarioComplete.hidden = false;
+    }
+
+    if (progressBar) {
+        progressBar.style.width = "100%";
+    }
+}
+
+
+/* =========================================
+   RESTART WITH A NEW RANDOM ORDER
+========================================= */
+
+if (restartButton) {
+    restartButton.addEventListener("click", () => {
+        startScenarios();
+    });
+}
+
+
+/* =========================================
+   INITIALISE
+   Every page refresh starts a new shuffle.
+========================================= */
+
+if (
+    scenarioBox &&
+    scenarioComplete &&
+    scenarioOptions &&
+    scenarioTitle &&
+    scenarioDescription
+) {
+    startScenarios();
+}
