@@ -371,3 +371,144 @@ footer p {
     padding-top: 20px;
 }
 
+
+/* INTERACTIVE SCENARIOS */
+
+.scenarios-section {
+    background: #fff5f7;
+}
+
+.scenario-card {
+    max-width: 720px;
+    margin: 35px auto 20px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #f2dce3;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(100, 40, 60, 0.06);
+}
+
+.scenario-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+#scenario-number {
+    color: #a34d6a;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.scenario-tag {
+    background: #ffe6ed;
+    color: #98435f;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.scenario-card h3 {
+    color: #573342;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.scenario-description {
+    color: #66545b;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.scenario-question {
+    font-weight: 700;
+    color: #573342;
+    margin-bottom: 15px;
+}
+
+.scenario-options {
+    display: grid;
+    gap: 12px;
+}
+
+.scenario-option {
+    width: 100%;
+    text-align: left;
+    padding: 15px 17px;
+    border: 1px solid #ead3dc;
+    border-radius: 12px;
+    background: #fffafd;
+    color: #543b45;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.scenario-option:hover:not(:disabled) {
+    background: #ffeaf0;
+    border-color: #d98ba5;
+    transform: translateY(-2px);
+}
+
+.scenario-option:focus-visible,
+.scenario-next:focus-visible {
+    outline: 3px solid #a34d6a;
+    outline-offset: 3px;
+}
+
+.scenario-option:disabled {
+    cursor: default;
+    opacity: 0.85;
+}
+
+.scenario-option.selected {
+    border: 2px solid #bd6684;
+    background: #fff0f4;
+}
+
+.scenario-feedback {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 12px;
+    line-height: 1.7;
+    background: #f8edf2;
+    color: #573342;
+}
+
+.scenario-feedback strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.scenario-next {
+    margin-top: 20px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    background: #a94f70;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.scenario-next:hover {
+    background: #873b59;
+    transform: translateY(-2px);
+}
+
+.scenario-note {
+    max-width: 720px;
+    margin: 20px auto 0;
+    color: #806b73;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+
