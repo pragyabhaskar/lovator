@@ -340,6 +340,11 @@ function startNewRound() {
 
     selectedScenarios = shuffled;
 
+    console.log(
+    "RANDOM QUESTIONS:",
+    selectedScenarios.map(s => s.title)
+);
+
     previousRound = shuffled.map(s => s);
 
     currentScenario = 0;
