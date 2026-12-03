@@ -1,6 +1,66 @@
 
 // ========================================
-// LOVATOR - RANDOM SCENARIO ENGINE 2.0
+// LOVATOR - MAIN JAVASCRIPT
+// MOBILE NAVIGATION + SCENARIO ENGINE 2.0
+// ========================================
+
+
+// ========================================
+// 1. MOBILE NAVIGATION
+// ========================================
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+if (menuToggle && navLinks) {
+
+    menuToggle.addEventListener("click", function () {
+
+        const isOpen = navLinks.classList.toggle("active");
+
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    });
+
+    // Close menu after clicking a navigation link
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            navLinks.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.textContent = "☰";
+
+        });
+
+    });
+
+    // Close menu when switching back to desktop width
+
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 850) {
+
+            navLinks.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.textContent = "☰";
+
+        }
+
+    });
+
+}
+
+
+// ========================================
+// 2. RANDOM SCENARIO ENGINE 2.0
 // 20 QUESTIONS | 3 RANDOM QUESTIONS PER ROUND
 // ========================================
 
@@ -13,7 +73,7 @@ function makeOption(text, correct, feedback) {
 
 
 // ========================================
-// QUESTION BANK
+// 3. QUESTION BANK
 // ========================================
 
 const scenarios = [
@@ -282,7 +342,7 @@ const scenarios = [
 
 
 // ========================================
-// SCENARIO ELEMENTS
+// 4. SCENARIO ELEMENTS
 // ========================================
 
 let currentScenario = 0;
@@ -300,7 +360,7 @@ const progressBar = document.getElementById("scenario-progress-bar");
 
 
 // ========================================
-// SHUFFLE ARRAY
+// 5. SHUFFLE ARRAY
 // Fisher-Yates algorithm
 // ========================================
 
@@ -322,7 +382,7 @@ function shuffleArray(array) {
 
 
 // ========================================
-// SELECT RANDOM 3 SCENARIOS
+// 6. SELECT RANDOM 3 SCENARIOS
 // ========================================
 
 function startNewRound() {
@@ -341,9 +401,9 @@ function startNewRound() {
     selectedScenarios = shuffled;
 
     console.log(
-    "RANDOM QUESTIONS:",
-    selectedScenarios.map(s => s.title)
-);
+        "RANDOM QUESTIONS:",
+        selectedScenarios.map(s => s.title)
+    );
 
     previousRound = shuffled.map(s => s);
 
@@ -355,12 +415,19 @@ function startNewRound() {
 
 
 // ========================================
-// LOAD SCENARIO
+// 7. LOAD SCENARIO
 // ========================================
 
 function loadScenario() {
 
-    if (!scenarioOptions || !scenarioTitle || !scenarioNumber) {
+    if (
+        !scenarioOptions ||
+        !scenarioTitle ||
+        !scenarioNumber ||
+        !scenarioDescription ||
+        !scenarioFeedback ||
+        !nextScenarioButton
+    ) {
         return;
     }
 
@@ -444,7 +511,7 @@ function loadScenario() {
 
 
 // ========================================
-// CHECK ANSWER
+// 8. CHECK ANSWER
 // ========================================
 
 function checkAnswer(selectedOption, selectedButton) {
@@ -524,7 +591,7 @@ function checkAnswer(selectedOption, selectedButton) {
 
 
 // ========================================
-// NEXT SCENARIO / NEW ROUND
+// 9. NEXT SCENARIO / NEW ROUND
 // ========================================
 
 if (nextScenarioButton) {
@@ -549,7 +616,7 @@ if (nextScenarioButton) {
 
 
 // ========================================
-// INITIALIZE
+// 10. INITIALIZE SCENARIOS
 // ========================================
 
 if (
