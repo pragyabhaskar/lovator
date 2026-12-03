@@ -41,9 +41,7 @@ button {
 }
 
 
-/* ========================================
-   NAVIGATION
-======================================== */
+/* NAVIGATION */
 
 header {
     background: rgba(255, 255, 255, 0.97);
@@ -94,9 +92,7 @@ header {
 }
 
 
-/* ========================================
-   HERO
-======================================== */
+/* HERO */
 
 .hero {
     min-height: 570px;
@@ -180,9 +176,7 @@ h1 span {
 }
 
 
-/* ========================================
-   GENERAL SECTIONS
-======================================== */
+/* GENERAL SECTIONS */
 
 .section {
     padding: 85px 9%;
@@ -218,9 +212,7 @@ h1 span {
 }
 
 
-/* ========================================
-   CONTENT CARDS
-======================================== */
+/* CONTENT CARDS */
 
 .card-grid,
 .info-grid,
@@ -296,9 +288,7 @@ h1 span {
 }
 
 
-/* ========================================
-   MYTH VS REALITY
-======================================== */
+/* MYTH VS REALITY */
 
 .myth-card {
     border-top: 4px solid var(--pink);
@@ -367,7 +357,7 @@ h1 span {
 /* PROGRESS BAR */
 
 .scenario-progress {
-    height: 6px;
+    height: 7px;
     background: #f7e5ec;
     border-radius: 20px;
     overflow: hidden;
@@ -396,7 +386,7 @@ h1 span {
     color: #75636b;
     font-size: 15px;
     line-height: 1.85;
-    margin-bottom: 28px;
+    margin-bottom: 25px;
 }
 
 .scenario-question {
@@ -409,12 +399,15 @@ h1 span {
 /* ANSWER OPTIONS */
 
 .scenario-options {
-    display: grid;
-    gap: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
 }
 
 .scenario-option {
     width: 100%;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -426,45 +419,43 @@ h1 span {
     text-align: left;
     font-size: 14px;
     line-height: 1.6;
+    white-space: normal;
+    overflow-wrap: anywhere;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .option-letter {
     flex-shrink: 0;
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: #fce6ee;
     color: #a34d6a;
-    border-radius: 9px;
+    border-radius: 10px;
     font-weight: bold;
 }
 
 .option-text {
     flex: 1;
+    min-width: 0;
 }
 
 .scenario-option:hover:not(:disabled) {
     background: #fff0f5;
     border-color: #ce8aa4;
-    transform: translateY(-2px);
 }
 
 .scenario-option:disabled {
     cursor: default;
-    opacity: 0.75;
+    opacity: 0.85;
 }
 
 .scenario-option.selected {
     opacity: 1;
     border-width: 2px;
-}
-
-.scenario-option.selected .option-letter {
-    background: #f4d6e2;
 }
 
 .scenario-option.correct {
@@ -525,7 +516,8 @@ h1 span {
 /* NEXT BUTTON */
 
 .scenario-next {
-    margin-top: 22px;
+    display: block;
+    margin: 22px 0 0 auto;
     padding: 13px 25px;
     border: none;
     border-radius: 30px;
@@ -552,9 +544,7 @@ h1 span {
 }
 
 
-/* ========================================
-   FAQ
-======================================== */
+/* FAQ */
 
 .faq-container {
     max-width: 850px;
@@ -601,9 +591,7 @@ h1 span {
 }
 
 
-/* ========================================
-   ABOUT
-======================================== */
+/* ABOUT */
 
 .about-section {
     max-width: 900px;
@@ -616,9 +604,7 @@ h1 span {
 }
 
 
-/* ========================================
-   FOOTER
-======================================== */
+/* FOOTER */
 
 footer {
     text-align: center;
@@ -656,9 +642,7 @@ footer p {
 }
 
 
-/* ========================================
-   ACCESSIBILITY
-======================================== */
+/* ACCESSIBILITY */
 
 button:focus-visible,
 a:focus-visible {
