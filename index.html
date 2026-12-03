@@ -4,429 +4,495 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Lovator helps teenagers explore healthy relationships, understand boundaries, and recognise confusing behaviour.">
-    <title>Lovator | Understand Relationships Better</title>
+
+    <title>Lovator | Understand Relationships</title>
+
+    <meta name="description" content="Lovator is a student-led relationship awareness platform helping young people understand healthy relationships, boundaries and emotional awareness.">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💗</text></svg>">
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
 
     <script src="js/main.js" defer></script>
 </head>
+
 <body>
 
-<header class="header">
-    <div class="container nav-container">
-        <a href="#home" class="logo">Lovator<span>.</span></a>
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">♡ Lovator</a>
 
-        <button class="menu-toggle" id="menu-toggle"
-                aria-label="Toggle navigation" aria-expanded="false">
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
             ☰
         </button>
 
-        <nav class="nav-menu" id="nav-menu">
+        <div class="nav-links" id="navLinks">
             <a href="#home">Home</a>
             <a href="#healthy">Healthy Relationships</a>
-            <a href="#red-flags">Red Flags</a>
-            <a href="#mixed-signals">Mixed Signals</a>
+            <a href="#redflags">Red Flags</a>
+            <a href="#confusing">Mixed Signals</a>
             <a href="#scenarios">Scenarios</a>
-            <a href="#faqs">FAQs</a>
+            <a href="#faq">FAQs</a>
             <a href="#about">About</a>
-        </nav>
-    </div>
+        </div>
+    </nav>
 </header>
 
 <main>
 
     <!-- HERO -->
-    <section class="hero" id="home">
-        <div class="container hero-content">
-            <div class="hero-text">
-                <p class="eyebrow">A little clarity goes a long way</p>
-                <h1>Relationships can be confusing. <span>Understanding them shouldn't be.</span></h1>
-                <p>
-                    Explore healthy relationships, recognise red flags,
-                    understand boundaries, and learn to trust your own judgement.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#explore" class="btn btn-primary">Explore Lovator</a>
-                    <a href="#scenarios" class="btn btn-secondary">Try Scenarios</a>
-                </div>
-            </div>
 
-            <div class="hero-visual">
-                <div class="hero-card">
-                    <span class="hero-heart">♡</span>
-                    <h2>Know your worth.</h2>
-                    <p>Respect, trust, communication and boundaries matter.</p>
-                </div>
-            </div>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="tag">A SPACE FOR UNDERSTANDING</span>
+
+            <h1>
+                Relationships can be confusing.
+                <span>Understanding them shouldn't be.</span>
+            </h1>
+
+            <p>
+                Learn about healthy relationships, recognize
+                red flags, understand confusing behaviour and
+                explore emotional awareness.
+            </p>
+
+            <a href="#explore" class="primary-btn">
+                Explore Lovator →
+            </a>
+
+            <p class="small-note">
+                Learn. Reflect. Understand. Without judgement.
+            </p>
+        </div>
+
+        <div class="hero-decoration">
+            <div class="heart">♡</div>
+            <p>Understanding begins with awareness.</p>
         </div>
     </section>
+
 
     <!-- EXPLORE -->
+
     <section class="section" id="explore">
-        <div class="container">
-            <div class="section-heading">
-                <p class="eyebrow">Start exploring</p>
-                <h2>Understand the little things that matter.</h2>
-                <p>Learn about relationships without judgement or pressure.</p>
-            </div>
+        <div class="section-heading">
+            <span class="tag">EXPLORE</span>
+            <h2>What would you like to understand?</h2>
+            <p>Start with a topic that interests you.</p>
+        </div>
 
-            <div class="topic-grid">
-                <a href="#healthy" class="topic-card">
-                    <span class="topic-icon">♡</span>
-                    <h3>Healthy Relationships</h3>
-                    <p>What respect, trust and communication look like.</p>
-                    <span class="card-link">Explore →</span>
-                </a>
+        <div class="card-grid">
 
-                <a href="#red-flags" class="topic-card">
-                    <span class="topic-icon">⚑</span>
-                    <h3>Red Flags</h3>
-                    <p>Recognise behaviour that may be unhealthy.</p>
-                    <span class="card-link">Explore →</span>
-                </a>
+            <a href="#healthy" class="topic-card">
+                <div class="card-icon">♡</div>
+                <h3>Healthy Relationships</h3>
+                <p>Understand respect, trust, communication and boundaries.</p>
+                <span>Explore →</span>
+            </a>
 
-                <a href="#mixed-signals" class="topic-card">
-                    <span class="topic-icon">?</span>
-                    <h3>Mixed Signals</h3>
-                    <p>Understand confusing behaviour and communication.</p>
-                    <span class="card-link">Explore →</span>
-                </a>
-            </div>
+            <a href="#redflags" class="topic-card">
+                <div class="card-icon">⚑</div>
+                <h3>Recognizing Red Flags</h3>
+                <p>Learn to identify unhealthy patterns and warning signs.</p>
+                <span>Explore →</span>
+            </a>
+
+            <a href="#confusing" class="topic-card">
+                <div class="card-icon">?</div>
+                <h3>Confusing Behaviour</h3>
+                <p>Explore mixed signals, misunderstandings and communication.</p>
+                <span>Explore →</span>
+            </a>
+
+            <a href="#myths" class="topic-card">
+                <div class="card-icon">✧</div>
+                <h3>Myth vs Reality</h3>
+                <p>Challenge common misconceptions about relationships.</p>
+                <span>Explore →</span>
+            </a>
+
         </div>
     </section>
+
 
     <!-- HEALTHY RELATIONSHIPS -->
-    <section class="section section-soft" id="healthy">
-        <div class="container">
-            <div class="section-heading">
-                <p class="eyebrow">The foundation</p>
-                <h2>What does a healthy relationship look like?</h2>
-                <p>A healthy relationship should make room for both people to feel respected and heard.</p>
-            </div>
 
-            <div class="info-grid">
-                <article class="info-card">
-                    <span class="info-icon">💬</span>
-                    <h3>Communication</h3>
-                    <p>Both people can express their thoughts and feelings without fear of being mocked or dismissed.</p>
-                </article>
+    <section class="section soft-section" id="healthy">
+        <span class="tag">01 • THE BASICS</span>
 
-                <article class="info-card">
-                    <span class="info-icon">🤝</span>
-                    <h3>Respect</h3>
-                    <p>Opinions, decisions, privacy and individuality are respected, even during disagreements.</p>
-                </article>
+        <h2>What makes a relationship healthy?</h2>
 
-                <article class="info-card">
-                    <span class="info-icon">🔒</span>
-                    <h3>Trust</h3>
-                    <p>Trust grows through honesty and consistency, not constant checking or monitoring.</p>
-                </article>
+        <p class="section-intro">
+            A healthy relationship should allow both people
+            to feel respected, comfortable and valued.
+        </p>
 
-                <article class="info-card">
-                    <span class="info-icon">🌱</span>
-                    <h3>Independence</h3>
-                    <p>Both people can have their own friends, interests, goals and personal space.</p>
-                </article>
+        <div class="info-grid">
 
-                <article class="info-card">
-                    <span class="info-icon">🧭</span>
-                    <h3>Boundaries</h3>
-                    <p>Each person can say no, ask for space and make personal choices without pressure.</p>
-                </article>
+            <article class="info-card">
+                <h3>💬 Communication</h3>
+                <p>Both people can express their thoughts and feelings without fear of being mocked or dismissed.</p>
+            </article>
 
-                <article class="info-card">
-                    <span class="info-icon">⚖️</span>
-                    <h3>Equality</h3>
-                    <p>Neither person should control the other's choices or expect all compromises from one side.</p>
-                </article>
-            </div>
+            <article class="info-card">
+                <h3>🤝 Mutual Respect</h3>
+                <p>Opinions, choices, privacy and personal boundaries are respected.</p>
+            </article>
+
+            <article class="info-card">
+                <h3>🌱 Independence</h3>
+                <p>Both people can maintain friendships, hobbies, education and individual interests.</p>
+            </article>
+
+            <article class="info-card">
+                <h3>🔐 Trust</h3>
+                <p>Trust grows through honesty and consistency rather than constant checking or monitoring.</p>
+            </article>
+
+            <article class="info-card">
+                <h3>🧩 Understanding</h3>
+                <p>Disagreements can happen, but both people should be willing to listen and work through them respectfully.</p>
+            </article>
+
+            <article class="info-card">
+                <h3>🛑 Boundaries</h3>
+                <p>Either person can say no. Personal space and comfort matter.</p>
+            </article>
+
         </div>
     </section>
+
 
     <!-- RED FLAGS -->
-    <section class="section" id="red-flags">
-        <div class="container">
-            <div class="section-heading">
-                <p class="eyebrow">Things to notice</p>
-                <h2>Recognising unhealthy behaviour</h2>
-                <p>One incident may need context. Repeated patterns deserve attention.</p>
-            </div>
 
-            <div class="red-flag-list">
-                <article class="red-flag-item">
-                    <span class="flag-number">01</span>
-                    <div>
-                        <h3>Controlling behaviour</h3>
-                        <p>Trying to decide who someone can talk to, what they can wear or where they can go.</p>
-                    </div>
-                </article>
+    <section class="section" id="redflags">
+        <span class="tag">02 • RECOGNITION</span>
 
-                <article class="red-flag-item">
-                    <span class="flag-number">02</span>
-                    <div>
-                        <h3>Disrespecting boundaries</h3>
-                        <p>Continuing to pressure someone after they have said no or asked for space.</p>
-                    </div>
-                </article>
+        <h2>Recognizing unhealthy patterns</h2>
 
-                <article class="red-flag-item">
-                    <span class="flag-number">03</span>
-                    <div>
-                        <h3>Constant blame</h3>
-                        <p>Making the other person feel responsible for every disagreement or problem.</p>
-                    </div>
-                </article>
+        <p class="section-intro">
+            Not every disagreement is a red flag. What matters
+            is the pattern of behaviour and how people respond.
+        </p>
 
-                <article class="red-flag-item">
-                    <span class="flag-number">04</span>
-                    <div>
-                        <h3>Isolation</h3>
-                        <p>Discouraging someone from spending time with friends, family or other supportive people.</p>
-                    </div>
-                </article>
+        <div class="info-grid">
 
-                <article class="red-flag-item">
-                    <span class="flag-number">05</span>
-                    <div>
-                        <h3>Disrespect disguised as humour</h3>
-                        <p>Repeatedly making hurtful comments and dismissing concerns with "it was just a joke".</p>
-                    </div>
-                </article>
-            </div>
+            <article class="info-card warning-card">
+                <h3>🚩 Controlling behaviour</h3>
+                <p>Trying to decide who someone can talk to, what they can wear or how they spend their time.</p>
+            </article>
 
-            <p class="gentle-note">
-                You do not have to label a person to recognise that a behaviour is uncomfortable or unhealthy.
-            </p>
+            <article class="info-card warning-card">
+                <h3>🚩 Disrespecting boundaries</h3>
+                <p>Continuing to pressure someone after they have expressed discomfort or said no.</p>
+            </article>
+
+            <article class="info-card warning-card">
+                <h3>🚩 Constant blame</h3>
+                <p>Making every disagreement the other person's fault without taking responsibility.</p>
+            </article>
+
+            <article class="info-card warning-card">
+                <h3>🚩 Isolation</h3>
+                <p>Discouraging someone from maintaining friendships or relationships with family.</p>
+            </article>
+
+            <article class="info-card warning-card">
+                <h3>🚩 Privacy violations</h3>
+                <p>Demanding passwords, checking private messages or sharing personal information without permission.</p>
+            </article>
+
+            <article class="info-card warning-card">
+                <h3>🚩 Emotional pressure</h3>
+                <p>Using guilt, threats or fear to make someone agree to something they do not want.</p>
+            </article>
+
         </div>
+
+        <p class="disclaimer">
+            One incident may need context, but repeated behaviour
+            that makes someone feel unsafe or controlled deserves attention.
+        </p>
     </section>
 
-    <!-- MIXED SIGNALS -->
-    <section class="section section-soft" id="mixed-signals">
-        <div class="container">
-            <div class="section-heading">
-                <p class="eyebrow">When things get confusing</p>
-                <h2>Mixed signals and confusing behaviour</h2>
-                <p>Not every confusing interaction has a hidden meaning. Look at communication and patterns rather than guessing.</p>
-            </div>
 
-            <div class="mixed-grid">
-                <article class="mixed-card">
-                    <h3>They reply late.</h3>
-                    <p>There could be many reasons. People have different schedules and communication habits.</p>
-                    <span class="insight">Look for consistency, not instant replies.</span>
-                </article>
+    <!-- CONFUSING BEHAVIOUR -->
 
-                <article class="mixed-card">
-                    <h3>They are friendly sometimes and distant at other times.</h3>
-                    <p>They may be unsure, busy or simply have a different communication style.</p>
-                    <span class="insight">You can ask for clarity instead of constantly guessing.</span>
-                </article>
+    <section class="section soft-section" id="confusing">
 
-                <article class="mixed-card">
-                    <h3>They apologise but repeat the same behaviour.</h3>
-                    <p>An apology matters, but meaningful change also matters.</p>
-                    <span class="insight">Notice whether actions change over time.</span>
-                </article>
-            </div>
+        <span class="tag">03 • LET'S UNDERSTAND</span>
+
+        <h2>Why is their behaviour so confusing?</h2>
+
+        <p class="section-intro">
+            Sometimes actions and words don't seem to match.
+            But there may be several explanations.
+        </p>
+
+        <div class="info-grid">
+
+            <article class="info-card">
+                <h3>Mixed signals</h3>
+                <p>Someone may communicate inconsistently. Instead of guessing their intentions, consider having a clear conversation.</p>
+            </article>
+
+            <article class="info-card">
+                <h3>Slow replies</h3>
+                <p>A delayed reply does not automatically mean someone is uninterested. People have different schedules and communication habits.</p>
+            </article>
+
+            <article class="info-card">
+                <h3>Sudden distance</h3>
+                <p>Someone may need personal space or may be dealing with something unrelated to you. Ask rather than immediately assuming.</p>
+            </article>
+
+            <article class="info-card">
+                <h3>Unclear intentions</h3>
+                <p>You do not have to keep guessing. You can ask what someone wants and decide what works for you.</p>
+            </article>
+
         </div>
+
+        <div class="reflection-box">
+            <h3>Remember this:</h3>
+            <p>You cannot know someone's intentions just by analysing every message. Honest communication is more useful than endless guessing.</p>
+        </div>
+
     </section>
+
 
     <!-- MYTH VS REALITY -->
+
     <section class="section" id="myths">
-        <div class="container">
-            <div class="section-heading">
-                <p class="eyebrow">Let's rethink this</p>
-                <h2>Myth vs Reality</h2>
-            </div>
 
-            <div class="myth-grid">
-                <article class="myth-card">
-                    <span class="myth-label">MYTH</span>
-                    <h3>Jealousy proves someone cares.</h3>
-                    <div class="reality-divider">↓</div>
-                    <span class="reality-label">REALITY</span>
-                    <p>Care does not require controlling another person's friendships or choices.</p>
-                </article>
+        <span class="tag">04 • THINK AGAIN</span>
 
-                <article class="myth-card">
-                    <span class="myth-label">MYTH</span>
-                    <h3>You must always reply immediately.</h3>
-                    <div class="reality-divider">↓</div>
-                    <span class="reality-label">REALITY</span>
-                    <p>Everyone deserves time for school, rest, family and personal interests.</p>
-                </article>
+        <h2>Myth vs Reality</h2>
 
-                <article class="myth-card">
-                    <span class="myth-label">MYTH</span>
-                    <h3>Saying no means you do not care.</h3>
-                    <div class="reality-divider">↓</div>
-                    <span class="reality-label">REALITY</span>
-                    <p>Boundaries are part of respectful relationships.</p>
-                </article>
-            </div>
+        <div class="myth-grid">
+
+            <article class="myth-card">
+                <span class="myth-label">MYTH</span>
+                <h3>Jealousy proves love.</h3>
+                <span class="reality-label">REALITY</span>
+                <p>Care does not require controlling another person's friendships or choices.</p>
+            </article>
+
+            <article class="myth-card">
+                <span class="myth-label">MYTH</span>
+                <h3>Sharing passwords proves trust.</h3>
+                <span class="reality-label">REALITY</span>
+                <p>Trust and privacy can exist together. Nobody should have to surrender privacy to prove affection.</p>
+            </article>
+
+            <article class="myth-card">
+                <span class="myth-label">MYTH</span>
+                <h3>Arguments mean a relationship is unhealthy.</h3>
+                <span class="reality-label">REALITY</span>
+                <p>Disagreements are normal. Respectful communication and resolution matter.</p>
+            </article>
+
+            <article class="myth-card">
+                <span class="myth-label">MYTH</span>
+                <h3>Love means sacrificing everything.</h3>
+                <span class="reality-label">REALITY</span>
+                <p>A healthy connection should leave room for your education, friendships, interests and individuality.</p>
+            </article>
+
         </div>
     </section>
 
-    <!-- SCENARIOS -->
-    <section class="section scenario-section" id="scenarios">
-        <div class="container">
-            <div class="section-heading">
-                <p class="eyebrow">Think it through</p>
-                <h2>What would you do?</h2>
-                <p>Explore everyday situations and think about different ways to respond.</p>
-            </div>
 
-            <div class="scenario-box" id="scenario-box">
-                <div class="scenario-top">
-                    <span class="scenario-count" id="scenario-number">Scenario 1</span>
-                    <span class="scenario-total" id="scenario-total">of 5</span>
-                </div>
+    <!-- PHASE 2: INTERACTIVE SCENARIOS -->
 
-                <div class="progress-track">
-                    <div class="progress-bar" id="scenario-progress-bar"></div>
-                </div>
+    <section id="scenarios" class="section scenarios-section">
 
-                <h3 id="scenario-title">Loading scenario...</h3>
-                <p class="scenario-description" id="scenario-description"></p>
+        <div class="section-heading">
+            <span class="tag">05 • THINK IT THROUGH</span>
 
-                <div class="scenario-options" id="scenario-options"></div>
+            <h2>What Would You Do?</h2>
 
-                <div class="scenario-feedback" id="scenario-feedback"
-                     aria-live="polite" hidden></div>
-
-                <button class="btn btn-primary next-button" id="next-scenario" hidden>
-                    Next Scenario →
-                </button>
-            </div>
-
-            <div class="scenario-complete" id="scenario-complete" hidden>
-                <span class="complete-icon">✦</span>
-                <h3>You've explored all the scenarios!</h3>
-                <p>There is no perfect answer to every situation. The goal is to think about respect, communication and boundaries.</p>
-                <button class="btn btn-primary" id="restart-scenarios">
-                    Start Again ↻
-                </button>
-            </div>
-
-            <p class="scenario-disclaimer">
-                These scenarios are educational reflection activities, not professional advice or a test of your relationship.
+            <p>
+                Real-life situations can be confusing.
+                Explore these scenarios and think about how
+                respect, communication and boundaries matter.
             </p>
         </div>
+
+        <div class="scenario-card">
+
+            <div class="scenario-top">
+                <span id="scenario-number">SCENARIO 1 OF 3</span>
+                <span class="scenario-tag">Think & Choose</span>
+            </div>
+
+            <div class="scenario-progress">
+                <div id="scenario-progress-bar"></div>
+            </div>
+
+            <h3 id="scenario-title">The Constant Messages</h3>
+
+            <p id="scenario-description" class="scenario-description">
+                Someone expects you to reply immediately to every message.
+                When you're busy studying, they get upset and say you
+                don't care about them.
+            </p>
+
+            <p class="scenario-question">
+                What would be the healthiest response?
+            </p>
+
+            <div id="scenario-options" class="scenario-options"></div>
+
+            <div id="scenario-feedback"
+                 class="scenario-feedback"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+            <button id="next-scenario" class="scenario-next" hidden>
+                Next scenario →
+            </button>
+
+        </div>
+
+        <p class="scenario-note">
+            Remember: These scenarios are for learning and reflection.
+            Real situations can be more complicated. You can always
+            seek support from someone you trust.
+        </p>
+
     </section>
+
 
     <!-- FAQ -->
-    <section class="section section-soft" id="faqs">
-        <div class="container faq-container">
-            <div class="section-heading">
-                <p class="eyebrow">Frequently asked questions</p>
-                <h2>Still wondering?</h2>
+
+    <section class="section soft-section" id="faq">
+
+        <span class="tag">06 • QUESTIONS</span>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <p class="section-intro">
+            Some questions are easier to ask when you can
+            explore the answers privately.
+        </p>
+
+        <div class="faq-container">
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Is jealousy always a bad thing?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Feeling jealous occasionally is a human emotion. However, using jealousy to justify controlling someone's choices or friendships is unhealthy.</p>
+                </div>
             </div>
 
-            <div class="faq-list">
-
-                <article class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        Is Lovator a relationship counselling platform?
-                        <span>+</span>
-                    </button>
-                    <div class="faq-answer" hidden>
-                        No. Lovator is an educational awareness project. It shares information and reflection activities, but does not provide professional counselling.
-                    </div>
-                </article>
-
-                <article class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        Are all red flags obvious?
-                        <span>+</span>
-                    </button>
-                    <div class="faq-answer" hidden>
-                        Not always. Unhealthy behaviour can sometimes be confusing. Looking at repeated patterns, boundaries and how someone responds to concerns can help.
-                    </div>
-                </article>
-
-                <article class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        Is saying no okay?
-                        <span>+</span>
-                    </button>
-                    <div class="faq-answer" hidden>
-                        Absolutely. You can set boundaries and make choices about your time, privacy and comfort.
-                    </div>
-                </article>
-
-                <article class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        What if I am unsure about someone's behaviour?
-                        <span>+</span>
-                    </button>
-                    <div class="faq-answer" hidden>
-                        You can communicate your concerns, take time to think and talk to someone you trust. You do not have to figure everything out alone.
-                    </div>
-                </article>
-
-                <article class="faq-item">
-                    <button class="faq-question" aria-expanded="false">
-                        Can I use Lovator if I am not in a relationship?
-                        <span>+</span>
-                    </button>
-                    <div class="faq-answer" hidden>
-                        Yes. Understanding respect, communication and boundaries is useful in friendships and other relationships too.
-                    </div>
-                </article>
-
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    How do I know if someone respects me?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Notice whether they listen to you, respect your boundaries, take your opinions seriously and accept your decisions.</p>
+                </div>
             </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Is it okay to say no?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Absolutely. You can say no to anything that makes you uncomfortable. Your boundaries deserve respect.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    Should I change myself to make someone like me?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Growth is healthy when it comes from your own choices. You should not have to abandon your identity, values or interests to gain someone's approval.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    What if I am confused about someone's behaviour?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Try communicating directly, observing consistent behaviour and considering your own comfort. You do not need to rush into a decision.</p>
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="section about-section" id="about">
-        <div class="container about-content">
-            <div>
-                <p class="eyebrow">A little about us</p>
-                <h2>What is Lovator?</h2>
-            </div>
 
-            <div class="about-text">
-                <p>
-                    Lovator is a student-led educational project created to make conversations
-                    about healthy relationships, boundaries and confusing behaviour easier to explore.
-                </p>
-                <p>
-                    It is built around a simple idea: everyone deserves respect, understanding
-                    and the freedom to make their own choices.
-                </p>
-                <p>
-                    Lovator is for learning and reflection. It is not a counselling service
-                    or a substitute for trusted adult or professional support.
-                </p>
-            </div>
-        </div>
+    <!-- ABOUT -->
+
+    <section class="section about-section" id="about">
+
+        <span class="tag">OUR STORY</span>
+
+        <h2>About Lovator ♡</h2>
+
+        <p>
+            Lovator is an independent student-led initiative
+            focused on relationship awareness and emotional
+            understanding among young people.
+        </p>
+
+        <p>
+            We believe that understanding respect, communication,
+            personal boundaries and healthy behaviour should
+            be accessible to everyone.
+        </p>
+
+        <p>
+            Our aim is not to judge relationships, but to encourage
+            awareness, reflection and informed decisions.
+        </p>
+
+        <p class="disclaimer">
+            Lovator is an educational project, not a counselling
+            service or a substitute for professional support.
+        </p>
+
     </section>
 
 </main>
 
-<footer class="footer">
-    <div class="container footer-content">
-        <div>
-            <a href="#home" class="logo footer-logo">Lovator<span>.</span></a>
-            <p>Learn. Reflect. Understand.</p>
-        </div>
 
-        <div class="footer-links">
-            <a href="#healthy">Healthy Relationships</a>
-            <a href="#red-flags">Red Flags</a>
-            <a href="#scenarios">Scenarios</a>
-            <a href="#faqs">FAQs</a>
-        </div>
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>♡ Lovator</h2>
+
+    <p>Understanding matters.</p>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#healthy">Healthy Relationships</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#faq">FAQs</a>
+        <a href="#about">About</a>
     </div>
 
-    <div class="container footer-bottom">
-        <p>© 2026 Lovator. Made for learning and awareness.</p>
-        <p>Respect starts with understanding.</p>
-    </div>
+    <p class="copyright">
+        © 2026 Lovator. All rights reserved.
+    </p>
+
 </footer>
 
 </body>
