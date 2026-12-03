@@ -239,86 +239,19 @@ const progressBar =
 
 // LOAD SCENARIO
 
-function loadScenario() {
+scenario.options.forEach((option, index) => {
+    const button = document.createElement("button");
 
-    if (
-        !scenarioOptions ||
-        !scenarioTitle ||
-        !scenarioNumber ||
-        !scenarioDescription ||
-        !scenarioFeedback ||
-        !nextScenarioButton
-    ) {
-        return;
-    }
+    button.className = "scenario-option";
+    button.textContent = `${String.fromCharCode(65 + index)}. ${option.text}`;
+    button.type = "button";
 
-    const scenario = scenarios[currentScenario];
-
-    answered = false;
-
-    // Scenario number
-    scenarioNumber.textContent =
-        `SCENARIO ${currentScenario + 1} OF ${scenarios.length}`;
-
-    // Scenario content
-    scenarioTitle.textContent = scenario.title;
-
-    scenarioDescription.textContent = scenario.description;
-
-    // Progress bar
-    if (progressBar) {
-
-        const progress =
-            ((currentScenario + 1) / scenarios.length) * 100;
-
-        progressBar.style.width = `${progress}%`;
-
-    }
-
-    // Reset previous answers
-    scenarioOptions.innerHTML = "";
-
-    scenarioFeedback.innerHTML = "";
-    scenarioFeedback.hidden = true;
-    scenarioFeedback.className = "scenario-feedback";
-
-    nextScenarioButton.hidden = true;
-
-
-    // Generate options
-    scenario.options.forEach(function (option, index) {
-
-        const button = document.createElement("button");
-
-        button.className = "scenario-option";
-        button.type = "button";
-
-        const letter = String.fromCharCode(65 + index);
-
-        const label = document.createElement("span");
-
-        label.className = "option-letter";
-        label.textContent = letter;
-
-        const text = document.createElement("span");
-
-        text.className = "option-text";
-        text.textContent = option.text;
-
-        button.appendChild(label);
-        button.appendChild(text);
-
-        button.addEventListener("click", function () {
-
-            checkAnswer(option, button);
-
-        });
-
-        scenarioOptions.appendChild(button);
-
+    button.addEventListener("click", () => {
+        checkAnswer(index);
     });
 
-}
+    optionsContainer.appendChild(button);
+});
 
 
 // CHECK ANSWER
