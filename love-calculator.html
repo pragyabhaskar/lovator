@@ -1,1 +1,266 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Love Calculator | Lovator</title>
+
+    <meta name="description" content="Try Lovator's playful compatibility calculator. Answer fun questions and reveal your result.">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💗</text></svg>">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/calculator.css">
+
+    <script src="js/calculator.js" defer></script>
+</head>
+
+<body class="calculator-page">
+
+<header>
+    <nav class="navbar calculator-navbar">
+
+        <a href="index.html" class="logo">♡ Lovator</a>
+
+        <a href="index.html" class="back-home">
+            ← Back to Home
+        </a>
+
+    </nav>
+</header>
+
+<main class="calculator-main">
+
+    <!-- INTRODUCTION -->
+
+    <section class="calculator-intro" id="intro">
+
+        <span class="tag">THE FUN CORNER 💗</span>
+
+        <h1>
+            Let's calculate
+            <span>your connection!</span>
+        </h1>
+
+        <p>
+            Ten fun questions. One little surprise.
+            Let's see what your answers reveal!
+        </p>
+
+        <div class="name-card">
+
+            <h2>Who's the lucky pair? 💕</h2>
+
+            <p class="name-description">
+                Enter your names to personalise your result.
+            </p>
+
+            <label for="yourName">Your name</label>
+
+            <input
+                type="text"
+                id="yourName"
+                placeholder="Enter your name"
+                maxlength="25"
+                autocomplete="off"
+            >
+
+            <div class="name-heart">❤️</div>
+
+            <label for="theirName">Their name</label>
+
+            <input
+                type="text"
+                id="theirName"
+                placeholder="Enter their name"
+                maxlength="25"
+                autocomplete="off"
+            >
+
+            <p id="name-error" class="calculator-error" role="alert"></p>
+
+            <button id="start-button" class="calculator-primary">
+                Let's calculate! 💗
+            </button>
+
+        </div>
+
+        <p class="calculator-disclaimer">
+            Just for fun! This calculator cannot know someone's
+            actual feelings or predict a relationship.
+        </p>
+
+    </section>
+
+
+    <!-- QUESTIONS -->
+
+    <section class="quiz-section" id="quiz" hidden>
+
+        <div class="quiz-heading">
+
+            <span class="tag">QUESTION TIME</span>
+
+            <h1>Let's see your vibes!</h1>
+
+            <p>Choose the answer that feels closest to your situation.</p>
+
+        </div>
+
+        <div class="quiz-card">
+
+            <div class="quiz-top">
+
+                <span id="question-count">QUESTION 1 OF 10</span>
+
+                <span class="quiz-heart">♡</span>
+
+            </div>
+
+            <div class="quiz-progress">
+                <div id="quiz-progress-bar"></div>
+            </div>
+
+            <h2 id="question-text"></h2>
+
+            <div id="answer-options" class="answer-options"></div>
+
+            <p id="answer-error" class="calculator-error" role="alert"></p>
+
+            <div class="quiz-navigation">
+
+                <button id="previous-button" class="quiz-secondary" disabled>
+                    ← Previous
+                </button>
+
+                <button id="skip-button" class="quiz-secondary">
+                    Skip
+                </button>
+
+                <button id="next-button" class="calculator-primary">
+                    Next →
+                </button>
+
+                <button id="submit-button" class="calculator-primary" hidden>
+                    Submit 💗
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="calculator-disclaimer">
+            You can skip questions. Skipped questions won't be
+            included in your final score.
+        </p>
+
+    </section>
+
+
+    <!-- RESULT REVEAL -->
+
+    <section class="result-section" id="result" hidden>
+
+        <div class="result-intro">
+
+            <span class="tag">YOUR RESULT IS READY</span>
+
+            <h1>Something is waiting for you...</h1>
+
+            <p>Let's unwrap your little surprise!</p>
+
+        </div>
+
+        <div class="gift-area" id="gift-area">
+
+            <div class="gift-box" id="gift-box">
+
+                <div class="gift-lid"></div>
+
+                <div class="gift-body">
+                    <span class="gift-ribbon-vertical"></span>
+                    <span class="gift-ribbon-horizontal"></span>
+                    <span class="gift-heart">♥</span>
+                </div>
+
+                <div class="gift-bow">
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+
+            <p class="gift-message" id="gift-message">
+                A little suspense never hurt... 💗
+            </p>
+
+            <button id="reveal-button" class="calculator-primary">
+                Unwrap your result ✨
+            </button>
+
+        </div>
+
+
+        <!-- FINAL RESULT CARD -->
+
+        <div class="result-card" id="result-card" hidden>
+
+            <div class="result-card-top">
+                <span>♡ LOVATOR ♡</span>
+                <span>YOUR COMPATIBILITY RESULT</span>
+            </div>
+
+            <h2 id="result-names">Your Name ❤️ Their Name</h2>
+
+            <div class="result-score">
+                <span id="result-percentage">0%</span>
+                <small>FUN SCORE</small>
+            </div>
+
+            <h3 id="result-title"></h3>
+
+            <p id="result-message"></p>
+
+            <div class="result-divider"></div>
+
+            <p id="answered-count" class="answered-count"></p>
+
+            <p class="result-disclaimer">
+                This score is based only on your quiz answers.
+                It cannot tell whether someone likes you or predict
+                what will happen between two people.
+            </p>
+
+            <button id="replay-button" class="calculator-primary">
+                Try Again ↻
+            </button>
+
+            <a href="index.html" class="result-home-link">
+                Back to Lovator Home
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="calculator-footer">
+
+    <h2>♡ Lovator</h2>
+
+    <p>Learn. Reflect. Understand.</p>
+
+    <p class="copyright">
+        © 2026 Lovator. All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
