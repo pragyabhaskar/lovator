@@ -628,3 +628,28 @@ if (
     startNewRound();
 
 }
+
+// ========================================
+// 11. FAQ ACCORDION
+// ========================================
+
+const faqQuestions = document.querySelectorAll(".faq-question");
+
+faqQuestions.forEach(function(question) {
+
+    question.addEventListener("click", function() {
+
+        const faqItem = question.closest(".faq-item");
+        const isOpen = faqItem.classList.toggle("active");
+
+        question.setAttribute("aria-expanded", String(isOpen));
+
+        const icon = question.querySelector("span");
+
+        if (icon) {
+            icon.textContent = isOpen ? "−" : "+";
+        }
+
+    });
+
+});
